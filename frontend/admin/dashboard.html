@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Online Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <div class="sidebar-brand-text">Admin Panel</div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-menu-category">Main Management</li>
+        <li><a href="/admin/dashboard.html" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+        <li><a href="/admin/books.html" class="sidebar-link"><i class="bi bi-book"></i> Manage Books</a></li>
+        <li><a href="/admin/authors.html" class="sidebar-link"><i class="bi bi-person-lines-fill"></i> Manage Authors</a></li>
+        <li><a href="/admin/categories.html" class="sidebar-link"><i class="bi bi-tags"></i> Manage Categories</a></li>
+        <li><a href="/admin/students.html" class="sidebar-link"><i class="bi bi-people"></i> Registered Students</a></li>
+
+        <li class="sidebar-menu-category">Circulation</li>
+        <li><a href="/admin/requests.html" class="sidebar-link"><i class="bi bi-inbox"></i> Book Requests</a></li>
+        <li><a href="/admin/issued-books.html" class="sidebar-link"><i class="bi bi-journal-bookmark"></i> Issued Books</a></li>
+        <li><a href="/admin/returned-books.html" class="sidebar-link"><i class="bi bi-journal-check"></i> Returned Books</a></li>
+        <li><a href="/admin/overdue-books.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Overdue Books</a></li>
+
+        <li class="sidebar-menu-category">Reports & System</li>
+        <li><a href="/admin/reports.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i> Reports</a></li>
+        <li><a href="/admin/settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a></li>
+        <li class="mt-4"><a href="#" onclick="handleLogout(); return false;" class="sidebar-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-navbar">
+        <button class="toggle-sidebar-btn" onclick="document.querySelector('.sidebar').classList.toggle('show')">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="navbar-user-area ms-auto">
+          <span class="badge bg-primary px-3 py-2 fs-6">Admin Control System</span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Administrator Dashboard</h2>
+            <p class="page-subtitle">Real-time statistics, borrowing analytics, and inventory summary.</p>
+          </div>
+        </div>
+
+        <!-- STAT CARDS GRID -->
+        <div class="row g-3 mb-4">
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon primary"><i class="bi bi-book"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-total-books">0</div>
+                <div class="stat-label">Total Book Titles</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon info"><i class="bi bi-people"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-students">0</div>
+                <div class="stat-label">Total Students</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon success"><i class="bi bi-journal-check"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-available">0</div>
+                <div class="stat-label">Available Copies</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon primary"><i class="bi bi-journal-bookmark"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-issued">0</div>
+                <div class="stat-label">Active Issued</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon warning"><i class="bi bi-hourglass-split"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-pending">0</div>
+                <div class="stat-label">Pending Requests</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon danger"><i class="bi bi-exclamation-triangle"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-overdue">0</div>
+                <div class="stat-label">Overdue Books</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon info"><i class="bi bi-person-badge"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-authors">0</div>
+                <div class="stat-label">Authors</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon success"><i class="bi bi-tags"></i></div>
+              <div>
+                <div class="stat-number" id="admin-stat-categories">0</div>
+                <div class="stat-label">Categories</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS SECTION -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+              <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart me-2 text-primary"></i>Books Breakdown by Category</h5>
+              <canvas id="categoryChart" style="max-height: 280px;"></canvas>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+              <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart me-2 text-warning"></i>Request Status Distribution</h5>
+              <canvas id="requestStatusChart" style="max-height: 260px;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT REQUESTS -->
+        <div class="custom-table-card p-3">
+          <h5 class="fw-bold mb-3"><i class="bi bi-inbox me-2 text-primary"></i>Recent Book Requests</h5>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Requested Book</th>
+                  <th>Request Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-requests-table">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings | Online Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <div class="sidebar-brand-text">Admin Panel</div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-menu-category">Main Management</li>
+        <li><a href="/admin/dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+        <li><a href="/admin/books.html" class="sidebar-link"><i class="bi bi-book"></i> Manage Books</a></li>
+        <li><a href="/admin/authors.html" class="sidebar-link"><i class="bi bi-person-lines-fill"></i> Manage Authors</a></li>
+        <li><a href="/admin/categories.html" class="sidebar-link"><i class="bi bi-tags"></i> Manage Categories</a></li>
+        <li><a href="/admin/students.html" class="sidebar-link"><i class="bi bi-people"></i> Registered Students</a></li>
+        <li class="sidebar-menu-category">Circulation</li>
+        <li><a href="/admin/requests.html" class="sidebar-link"><i class="bi bi-inbox"></i> Book Requests</a></li>
+        <li><a href="/admin/issued-books.html" class="sidebar-link"><i class="bi bi-journal-bookmark"></i> Issued Books</a></li>
+        <li><a href="/admin/returned-books.html" class="sidebar-link"><i class="bi bi-journal-check"></i> Returned Books</a></li>
+        <li><a href="/admin/overdue-books.html" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> Overdue Books</a></li>
+        <li class="sidebar-menu-category">Reports & System</li>
+        <li><a href="/admin/reports.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i> Reports</a></li>
+        <li><a href="/admin/settings.html" class="sidebar-link active"><i class="bi bi-gear"></i> Settings</a></li>
+        <li class="mt-4"><a href="#" onclick="handleLogout(); return false;" class="sidebar-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-navbar">
+        <button class="toggle-sidebar-btn" onclick="document.querySelector('.sidebar').classList.toggle('show')"><i class="bi bi-list"></i></button>
+        <div class="navbar-user-area ms-auto"><span class="badge bg-primary px-3 py-2 fs-6">Admin System</span></div>
+      </header>
+
+      <div class="page-body">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Library System Parameters</h2>
+            <p class="page-subtitle">Configure circulation policies, borrowing limits, and notifications.</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-4 col-lg-8">
+          <form onsubmit="showToast('Settings saved successfully!', 'success'); return false;">
+            <div class="mb-4">
+              <label class="form-label font-semibold">Maximum Active Borrowing Limit Per Student</label>
+              <input type="number" class="form-control" value="3" min="1" max="10">
+              <small class="text-muted">Maximum active books/requests a student can hold simultaneously.</small>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label font-semibold">Standard Borrowing Period (Days)</label>
+              <input type="number" class="form-control" value="14" min="1" max="60">
+              <small class="text-muted">Default number of days assigned upon request approval.</small>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label font-semibold">Overdue Reminder Alert Trigger</label>
+              <select class="form-select">
+                <option value="3">3 Days before due date</option>
+                <option value="1">1 Day before due date</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i> Save Configuration</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

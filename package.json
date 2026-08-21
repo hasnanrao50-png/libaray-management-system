@@ -1,0 +1,32 @@
+{
+  "name": "online-library-management-system",
+  "version": "1.0.0",
+  "description": "Full-Stack Online Library Management System built with Node.js, Express, MongoDB, Bootstrap 5, and Vanilla JS.",
+  "main": "backend/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "seed": "node backend/utils/seedRunner.js"
+  },
+  "keywords": [
+    "library",
+    "management",
+    "system",
+    "nodejs",
+    "express",
+    "mongodb",
+    "bootstrap5"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb-memory-server": "^10.1.3",
+    "mongoose": "^8.10.1"
+  }
+}

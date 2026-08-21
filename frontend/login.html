@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Online Library Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-page-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-brand-icon">
+          <i class="bi bi-book-half"></i>
+        </div>
+        <div class="auth-brand-title">EduLibrary Portal</div>
+      </div>
+
+      <h4 class="text-center fw-bold mb-1">Sign In to Your Account</h4>
+      <p class="text-center text-muted text-sm mb-4">Select or enter your credentials below</p>
+
+      <!-- Quick Demo Login Buttons -->
+      <div class="d-flex gap-2 mb-4">
+        <button class="btn btn-outline-primary btn-sm flex-fill" onclick="fillDemo('student')">
+          <i class="bi bi-person me-1"></i> Demo Student
+        </button>
+        <button class="btn btn-outline-dark btn-sm flex-fill" onclick="fillDemo('admin')">
+          <i class="bi bi-shield-lock me-1"></i> Demo Admin
+        </button>
+      </div>
+
+      <form id="login-form">
+        <div class="mb-3">
+          <label for="loginIdentifier" class="form-label font-medium text-sm">Email address or Student ID</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="loginIdentifier" placeholder="student@library.com or STU-2026-001" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label for="password" class="form-label font-medium text-sm mb-0">Password</label>
+            <a href="#" onclick="showToast('Password reset: Contact library administrator at admin@library.com', 'info'); return false;" class="text-xs text-primary">Forgot Password?</a>
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <div class="mb-4 form-check">
+          <input type="checkbox" class="form-check-input" id="rememberMe" checked>
+          <label class="form-check-label text-sm text-secondary" for="rememberMe">Remember session</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2.5 fw-semibold fs-6">
+          Sign In <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </form>
+
+      <div class="text-center mt-4 pt-3 border-top">
+        <p class="text-sm text-muted mb-0">Don't have a student account? <a href="/register.html" class="fw-semibold text-primary">Register Here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    function fillDemo(type) {
+      if (type === 'student') {
+        document.getElementById('loginIdentifier').value = 'student@library.com';
+        document.getElementById('password').value = 'student123';
+      } else if (type === 'admin') {
+        document.getElementById('loginIdentifier').value = 'admin@library.com';
+        document.getElementById('password').value = 'admin123';
+      }
+    }
+  </script>
+</body>
+</html>
